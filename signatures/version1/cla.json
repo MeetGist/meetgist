@@ -1,3 +1,12 @@
 {
-   "signedContributors": []
+  "signedContributors": [
+    {
+      "name": "quanghien95",
+      "id": 11818221,
+      "comment_id": 5377406767,
+      "created_at": "2026-08-22T02:36:51Z",
+      "repoId": 1281520199,
+      "pullRequestNo": 1
+    }
+  ]
 }
