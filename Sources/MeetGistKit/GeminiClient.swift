@@ -62,6 +62,8 @@ struct GeminiHTTP: Sendable {
         ]
         var req = URLRequest(url: URL(string: "\(base)/v1beta/models/\(model):generateContent?key=\(apiKey)")!)
         req.httpMethod = "POST"
+        // Non-streaming generation can take over a minute before the first byte arrives.
+        req.timeoutInterval = 600
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, resp) = try await URLSession.shared.data(for: req)
